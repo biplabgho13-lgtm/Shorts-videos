@@ -1,0 +1,36 @@
+name: YouTube Shorts AI Automation
+
+on:
+  schedule:
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Script
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          SPREADSHEET_ID: ${{ secrets.SPREADSHEET_ID }}
+          SHEET_NAME: ${{ secrets.SHEET_NAME }}
+          VIDEO_FILE: ${{ secrets.VIDEO_FILE }}
+          VIDEO_TOPIC: ${{ secrets.VIDEO_TOPIC }}
+          PRIVACY_STATUS: ${{ secrets.PRIVACY_STATUS }}
+          VIEW_TARGET: ${{ secrets.VIEW_TARGET }}
+          CHECK_AFTER_HOURS: ${{ secrets.CHECK_AFTER_HOURS }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+        run: python main.py
